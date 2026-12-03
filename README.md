@@ -3,7 +3,7 @@
 **Final-year cybersecurity engineering student at [ESPRIT](https://esprit.tn) (Tunisia)**: Network Infrastructure & Data Security.
 I like detection engineering: turning noisy security alerts into decisions an analyst can trust.
 
-🎯 Looking for a **6-month end-of-studies internship (PFE) from February 2027**: SOC, detection engineering, security automation.
+🎯 Looking for a **6-month end-of-studies internship (PFE) from January 2027**: SOC, detection engineering, security automation.
 
 ---
 
