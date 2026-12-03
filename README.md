@@ -19,11 +19,11 @@ Alert-triage console built on top of the **Wazuh** SIEM.
 - Stack: `Java 21` · `JavaFX` · `SQLite` · `Python / scikit-learn` · `Wazuh` · `TheHive`
 - Validated in a lab environment
 
-### 🦅 IntelHawks · *Team project at ESPRIT (6 people)*
-SOC lab covering a network segmented into 6 zones.
-- Detection: **Wazuh**, **Suricata**, **Zeek** · Monitoring: **Zabbix**
-- Automation & threat intel: **Shuffle SOAR**, **MISP**, **Cortex**
-- ML alert classification (Random Forest / XGBoost with SHAP explanations), served through **FastAPI** + **React**
+### 🦅 [IntelHawks: banking threat intelligence platform](https://github.com/Amine1889/intelhawks-banking-cti) · *Team project at ESPRIT (6 people)*
+Platform between the Wazuh SIEM and the analyst: alerts are enriched with threat intel and asset context, scored, explained and, above a threshold, pushed to a SOAR.
+- Enrichment: **MISP**, IOC feeds, CVE/EPSS, MITRE ATT&CK · Scoring: **XGBoost + SHAP**, Random Forest, DBSCAN campaign clustering
+- LLM triage notes, **Shuffle SOAR** webhook · `FastAPI` · `PostgreSQL` · `React` · `Docker`
+- **My part**: configuration of the lab servers, and contribution to the development of the platform
 
 ### 🔐 [DevSecOps pipeline for OWASP Juice Shop](https://github.com/bichiouyahya/devsecops-project) · *Team project with [@bichiouyahya](https://github.com/bichiouyahya)*
 One **GitHub Actions** pipeline with ordered stages and quality gates. My part: **build & runtime security**.
