@@ -13,7 +13,8 @@ I like detection engineering: turning noisy security alerts into decisions an an
 Alert-triage console built on top of the **Wazuh** SIEM.
 - Severity score from 0 to 100 for every alert, based on 6 weighted factors
 - Correlation rules that group related alerts into incidents mapped to **MITRE ATT&CK**
-- **ML false-positive filter**: logistic regression trained on the public *Windows-APT 2025* dataset (102k lab alerts). I found and removed features that leaked the label, then validated on a 25 % holdout and with 5-fold CV (ROC-AUC 0.99)
+- **ML false-positive filter** ([code & results](https://github.com/Amine1889/soc-sentinel-fp-model)): logistic regression trained on the public *Windows-APT 2025* dataset (102k lab alerts). I found and removed features that leaked the label (a leaky model scored 99.5 %), then validated the clean one on a holdout, with 5-fold CV and on later days it never saw: ~95–96 % accuracy, ROC-AUC 0.99
+- Exported to JSON and scored in Java, matching scikit-learn exactly (verified on 3,000 alerts)
 - Analyst stays in the loop: escalation to **TheHive** is a manual decision
 - Stack: `Java 21` · `JavaFX` · `SQLite` · `Python / scikit-learn` · `Wazuh` · `TheHive`
 - Validated in a lab environment
