@@ -1,16 +1,57 @@
-## Hi there 👋
+# Hi, I'm Amine BETTAIEB 👋
 
-<!--
-**Amine1889/Amine1889** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**Final-year cybersecurity engineering student at [ESPRIT](https://esprit.tn) (Tunisia)**: Network Infrastructure & Data Security.
+I like detection engineering: turning noisy security alerts into decisions an analyst can trust.
 
-Here are some ideas to get you started:
+🎯 Looking for a **6-month end-of-studies internship (PFE) from February 2027**: SOC, detection engineering, security automation.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+---
+
+## 🔭 Projects
+
+### 🛡️ SOC Sentinel · *Internship project, Attijari Bank (Jul–Aug 2026)*
+Alert-triage console built on top of the **Wazuh** SIEM.
+- Severity score from 0 to 100 for every alert, based on 6 weighted factors
+- Correlation rules that group related alerts into incidents mapped to **MITRE ATT&CK**
+- **ML false-positive filter**: logistic regression trained on the public *Windows-APT 2025* dataset (102k lab alerts). I found and removed features that leaked the label, then validated on a 25 % holdout and with 5-fold CV (ROC-AUC 0.99)
+- Analyst stays in the loop: escalation to **TheHive** is a manual decision
+- Stack: `Java 21` · `JavaFX` · `SQLite` · `Python / scikit-learn` · `Wazuh` · `TheHive`
+- Validated in a lab environment
+
+### 🦅 IntelHawks · *Team project at ESPRIT (6 people)*
+SOC lab covering a network segmented into 6 zones.
+- Detection: **Wazuh**, **Suricata**, **Zeek** · Monitoring: **Zabbix**
+- Automation & threat intel: **Shuffle SOAR**, **MISP**, **Cortex**
+- ML alert classification (Random Forest / XGBoost with SHAP explanations), served through **FastAPI** + **React**
+
+### 🔐 [DevSecOps pipeline for OWASP Juice Shop](https://github.com/bichiouyahya/devsecops-project) · *Team project with [@bichiouyahya](https://github.com/bichiouyahya)*
+One **GitHub Actions** pipeline with ordered stages and quality gates. My part: **build & runtime security**.
+- **IaC & Dockerfile scanning**: Hadolint, Checkov; base images pinned by digest, healthcheck added
+- **SCA & SBOM**: Trivy and npm audit, compared side by side; CycloneDX SBOM with Syft; fixed **critical crypto-js CVEs**
+- **Image security**: Trivy image scan, push to GHCR, **Cosign** signing by digest and verification
+- **DAST**: OWASP ZAP baseline scan against the signed image
+- **SAST**: SonarQube Cloud with a PR quality gate
+- **Deployment**: signed image deployed to an ephemeral **kind** staging cluster, blocked if the signature doesn't verify
+
+### ⚙️ [devops_project](https://github.com/Amine1889/devops_project) · *CI/CD with Jenkins, Docker & Kubernetes*
+Spring Boot REST API shipped through a full pipeline: Maven build & tests → **SonarQube** → Docker image → Docker Hub → **Kubernetes** (2 replicas).
+- Secrets kept out of the repo (Jenkins credentials, Kubernetes Secrets), non-root container
+- Stack: `Java 17` · `Spring Boot` · `Jenkins` · `SonarQube` · `Docker` · `Kubernetes`
+
+---
+
+## 🧰 Tech
+
+- **Security**: Wazuh · Suricata · Zeek · TheHive · MISP · Cortex · Shuffle · MITRE ATT&CK · CIS Benchmarks
+- **Languages**: Python · Java · Bash
+- **Infra & DevOps**: Linux · Docker · Kubernetes · GitHub Actions · Jenkins · Git · Zabbix
+- **AppSec / Supply chain**: Trivy · Checkov · Hadolint · Syft (SBOM) · Cosign · OWASP ZAP · SonarQube · Semgrep · Gitleaks
+- **Data / ML**: scikit-learn · pandas · model evaluation (leakage checks, cross-validation)
+
+## 📜 Certifications
+Cisco **CyberOps Associate** · Cisco **NIDS4** · AWS Academy **Cloud Security Foundations** · Hedera **HCF** & **HCDA**
+
+## 📫 Contact
+[LinkedIn](https://www.linkedin.com/in/mohamed-amine-bettaieb-556149273/) · Mohamedamine.Bettaieb@esprit.tn
+
+*🇹🇳 Arabic · 🇫🇷 French · 🇬🇧 English*
